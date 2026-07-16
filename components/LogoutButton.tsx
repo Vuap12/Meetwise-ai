@@ -35,7 +35,7 @@ export function LogoutButton() {
         style={{
           background: 'transparent',
           border: 'none',
-          color: '#666',
+          color: 'var(--color-text-secondary)',
           fontSize: '0.75rem',
           cursor: 'pointer',
           padding: '0.25rem 0.25rem',
@@ -48,8 +48,8 @@ export function LogoutButton() {
           fontFamily: '"DM Sans", sans-serif',
           transition: 'color 0.2s'
         }}
-        onMouseOver={e => e.currentTarget.style.color = '#c96e6e'}
-        onMouseOut={e => e.currentTarget.style.color = '#666'}
+        onMouseOver={e => e.currentTarget.style.color = 'var(--color-error)'}
+        onMouseOut={e => e.currentTarget.style.color = 'var(--color-text-secondary)'}
       >
         <span>⎋</span> Log out
       </button>
@@ -71,34 +71,30 @@ export function LogoutButton() {
       >
         <div style={{
           position: 'fixed',
-          top: 0,
-          left: 0,
-          width: '100vw',
-          height: '100vh',
-          backgroundColor: 'rgba(0, 0, 0, 0.4)',
-          backdropFilter: 'blur(4px)', 
+          inset: 0,
+          backgroundColor: 'rgba(0, 0, 0, 0.6)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           zIndex: 2000
         }}>
           <div style={{
-            backgroundColor: '#0f0f10', 
-            padding: '1.5rem',
-            borderRadius: '8px',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            backgroundColor: 'var(--color-bg-modal)',
+            padding: '2rem',
+            borderRadius: '12px',
+            border: '1px solid var(--color-border-subtle)',
             boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)',
-            maxWidth: '320px',
+            maxWidth: '360px',
             width: '100%',
             fontFamily: '"DM Sans", sans-serif',
-            color: '#fff'
+            textAlign: 'center'
           }}>
-            <h3 id='logout-dialog-title' style={{ marginTop: 0, fontSize: '1.1rem' }}>Are you sure?</h3>
-            <p style={{ color: '#aaa', fontSize: '0.85rem', marginBottom: '1.5rem', marginTop: '1rem' }}>
+            <h2 id='logout-dialog-title' style={{ color: 'var(--color-text-primary)', fontFamily: '"DM Serif Display", serif', fontWeight: 400, fontSize: '1.5rem', margin: '0 0 0.5rem' }}>Sign out?</h2>
+            <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.875rem', marginBottom: '1.5rem', marginTop: '1rem', lineHeight: 1.6 }}>
               You will be signed out of your Meetwise session.
             </p>
             
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem' }}>
               <button 
                 type="button"
                 onClick={closeModal}

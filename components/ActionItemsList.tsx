@@ -18,9 +18,9 @@ interface ActionItemsListProps {
 }
 
 const PRIORITY_STYLES: Record<string, { bg: string; color: string; border: string }> = {
-  high:   { bg: '#1a0a0a', color: '#c96e6e', border: '#c96e6e33' },
-  medium: { bg: '#111',    color: '#666',    border: '#222'      },
-  low:    { bg: '#0a180a', color: '#6ec98a', border: '#6ec98a33' },
+  high:   { bg: '#1a0a0a', color: 'var(--color-error)',   border: '#c96e6e33' },
+  medium: { bg: '#111',    color: '#666',                  border: '#222'      },
+  low:    { bg: '#0a180a', color: 'var(--color-success)', border: '#6ec98a33' },
 }
 
 export function ActionItemsList({ items: initialItems }: ActionItemsListProps) {
@@ -80,8 +80,8 @@ export function ActionItemsList({ items: initialItems }: ActionItemsListProps) {
 
   return (
     <div style={{
-      background: '#111',
-      border: '1px solid #1f1f1f',
+      background: 'var(--color-bg-surface)',
+      border: '1px solid var(--color-border-subtle)',
       borderRadius: '10px',
       padding: '1.5rem',
       marginBottom: '1.5rem',
@@ -92,20 +92,20 @@ export function ActionItemsList({ items: initialItems }: ActionItemsListProps) {
         alignItems: 'center',
         marginBottom: '1rem',
       }}>
-        <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#555' }}>
+        <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-text-dim)' }}>
           Action items
         </div>
-        <div style={{ fontSize: '0.75rem', color: '#333' }}>
+        <div style={{ fontSize: '0.75rem', color: 'var(--color-text-ghost)' }}>
           {closed.length}/{items.length} done
         </div>
       </div>
 
       {/* Progress bar */}
-      <div style={{ background: '#1a1a1a', borderRadius: '4px', height: '3px', marginBottom: '1.25rem', overflow: 'hidden' }}>
+      <div style={{ background: 'var(--color-bg-raised)', borderRadius: '4px', height: '3px', marginBottom: '1.25rem', overflow: 'hidden' }}>
         <div style={{
           width: `${items.length ? (closed.length / items.length) * 100 : 0}%`,
           height: '100%',
-          background: '#6ec98a',
+          background: 'var(--color-success)',
           borderRadius: '4px',
           transition: 'width 0.3s ease',
         }} />
@@ -124,9 +124,9 @@ export function ActionItemsList({ items: initialItems }: ActionItemsListProps) {
                 alignItems: 'flex-start',
                 gap: '0.75rem',
                 padding: '0.75rem',
-                background: '#0d0d0d',
+                background: 'var(--color-bg-subtle)',
                 borderRadius: '6px',
-                border: '1px solid #1a1a1a',
+                border: '1px solid var(--color-border-faint)',
                 opacity: action.done ? 0.5 : isLoading ? 0.7 : 1,
                 transition: 'opacity 0.2s',
               }}
@@ -140,7 +140,7 @@ export function ActionItemsList({ items: initialItems }: ActionItemsListProps) {
                   width: 18,
                   height: 18,
                   borderRadius: '50%',
-                  border: `1.5px solid ${action.done ? '#6ec98a' : '#333'}`,
+                  border: `1.5px solid ${action.done ? 'var(--color-success)' : '#333'}`,
                   background: action.done ? '#6ec98a22' : 'transparent',
                   flexShrink: 0,
                   marginTop: 2,
@@ -148,7 +148,7 @@ export function ActionItemsList({ items: initialItems }: ActionItemsListProps) {
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontSize: '0.6rem',
-                  color: '#6ec98a',
+                  color: 'var(--color-success)',
                   cursor: isLoading ? 'wait' : 'pointer',
                   padding: 0,
                   transition: 'all 0.15s',
@@ -169,12 +169,12 @@ export function ActionItemsList({ items: initialItems }: ActionItemsListProps) {
                 </div>
                 <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.3rem', flexWrap: 'wrap', alignItems: 'center' }}>
                   {action.owner && (
-                    <span style={{ fontSize: '0.7rem', color: '#444' }}>→ {action.owner}</span>
+                    <span style={{ fontSize: '0.7rem', color: 'var(--color-text-faint)' }}>→ {action.owner}</span>
                   )}
                   {action.due_date && (
                     <span style={{
                       fontSize: '0.7rem',
-                      color: !action.done && new Date(action.due_date) < new Date() ? '#c96e6e' : '#444',
+                      color: !action.done && new Date(action.due_date) < new Date() ? 'var(--color-error)' : '#444',
                     }}>
                       Due {new Date(action.due_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
                     </span>
@@ -201,7 +201,7 @@ export function ActionItemsList({ items: initialItems }: ActionItemsListProps) {
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  color: '#2a2a2a',
+                  color: 'var(--color-border-dim)',
                   cursor: 'pointer',
                   fontSize: '0.85rem',
                   padding: '0 0.25rem',
@@ -209,8 +209,8 @@ export function ActionItemsList({ items: initialItems }: ActionItemsListProps) {
                   lineHeight: 1,
                   transition: 'color 0.1s',
                 }}
-                onMouseOver={e => { (e.currentTarget as HTMLButtonElement).style.color = '#c96e6e' }}
-                onMouseOut={e => { (e.currentTarget as HTMLButtonElement).style.color = '#2a2a2a' }}
+                onMouseOver={e => { (e.currentTarget as HTMLButtonElement).style.color = 'var(--color-error)' }}
+                onMouseOut={e => { (e.currentTarget as HTMLButtonElement).style.color = 'var(--color-border-dim)' }}
               >
                 ✕
               </button>

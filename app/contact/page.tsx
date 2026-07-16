@@ -46,7 +46,7 @@ export default function ContactPage() {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '2rem' }}>
           {success ? (
             <div style={{ background: '#0a1a0e', border: '1px solid #6ec98a33', borderRadius: '12px', padding: '2rem', textAlign: 'center' }}>
-              <div style={{ fontSize: '2rem', color: '#6ec98a', marginBottom: '0.5rem' }}>✓</div>
+              <div style={{ fontSize: '2rem', color: 'var(--color-success)', marginBottom: '0.5rem' }}>✓</div>
               <h3 style={{ color: '#f0ede8', margin: '0 0 0.5rem' }}>Message Sent</h3>
               <p style={{ color: '#aaa', margin: 0, fontSize: '0.9rem' }}>
                 Thank you for contacting us! We usually reply within 24 hours.

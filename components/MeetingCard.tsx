@@ -15,10 +15,10 @@ interface MeetingCardProps {
 function StatusBadge({ status }: { status: string }) {
   const map: Record<string, { label: string; color: string; bg: string }> = {
     pending:      { label: 'Pending',      color: '#666',    bg: '#1a1a1a' },
-    transcribing: { label: 'Transcribing', color: '#c9a96e', bg: '#1a150a' },
+    transcribing: { label: 'Transcribing', color: 'var(--color-gold)',    bg: 'var(--color-bg-gold-tint)' },
     analyzing:    { label: 'Analyzing',    color: '#6ea8c9', bg: '#0a1318' },
-    done:         { label: 'Done',         color: '#6ec98a', bg: '#0a180e' },
-    error:        { label: 'Error',        color: '#c96e6e', bg: '#180a0a' },
+    done:         { label: 'Done',         color: 'var(--color-success)', bg: '#0a180e' },
+    error:        { label: 'Error',        color: 'var(--color-error)',   bg: '#180a0a' },
   }
   const s = map[status] ?? map.pending
   return (
@@ -30,7 +30,7 @@ function StatusBadge({ status }: { status: string }) {
 
 function SentimentDot({ label }: { label?: string }) {
   if (!label) return null
-  const map: Record<string, string> = { positive: '#6ec98a', neutral: '#888', negative: '#c96e6e' }
+  const map: Record<string, string> = { positive: 'var(--color-success)', neutral: '#888', negative: 'var(--color-error)' }
   return <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: map[label] ?? '#888', marginRight: '0.4rem', flexShrink: 0 }} />
 }
 
@@ -39,17 +39,17 @@ export function MeetingCard({ id, title, status, tldr, sentimentLabel, openActio
     <Link href={`/meetings/${id}`} style={{ textDecoration: 'none' }}>
       <div
         className='meeting-card-wrapper'
-        style={{ background: '#111', borderRadius: '10px', padding: '1.25rem 1.5rem', display: 'flex', alignItems: 'center', gap: '1rem', cursor: 'pointer' }}
+        style={{ background: 'var(--color-bg-surface)', borderRadius: '10px', padding: '1.25rem 1.5rem', display: 'flex', alignItems: 'center', gap: '1rem', cursor: 'pointer' }}
       >
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
-            <span style={{ fontWeight: 600, color: '#f0ede8', fontSize: '0.95rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <span style={{ fontWeight: 600, color: 'var(--color-text-primary)', fontSize: '0.95rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {title}
             </span>
             <StatusBadge status={status} />
           </div>
           {tldr && (
-            <p style={{ fontSize: '0.8rem', color: '#555', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center' }}>
+            <p style={{ fontSize: '0.8rem', color: 'var(--color-text-dim)', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center' }}>
               <SentimentDot label={sentimentLabel} />
               {tldr}
             </p>
@@ -58,12 +58,12 @@ export function MeetingCard({ id, title, status, tldr, sentimentLabel, openActio
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexShrink: 0 }}>
           {openActions > 0 && (
-            <span style={{ fontSize: '0.75rem', color: '#555' }}>{openActions} action{openActions !== 1 ? 's' : ''}</span>
+            <span style={{ fontSize: '0.75rem', color: 'var(--color-text-dim)' }}>{openActions} action{openActions !== 1 ? 's' : ''}</span>
           )}
           {durationSecs && (
-            <span style={{ fontSize: '0.75rem', color: '#444' }}>{Math.round(durationSecs / 60)}m</span>
+            <span style={{ fontSize: '0.75rem', color: 'var(--color-text-faint)' }}>{Math.round(durationSecs / 60)}m</span>
           )}
-          <span style={{ fontSize: '0.75rem', color: '#333' }}>
+          <span style={{ fontSize: '0.75rem', color: 'var(--color-text-ghost)' }}>
             {new Date(createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
           </span>
         </div>

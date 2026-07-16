@@ -10,8 +10,10 @@ interface ProGateProps {
   children: React.ReactNode
   inline?: boolean          // if true, shows a compact inline lock instead of full overlay
 }
+  description?: string
+}
 
-export function ProGate({ plan, feature, children, inline = false }: ProGateProps) {
+export function ProGate({ plan, feature, children, inline = false, description = 'Upgrade to Pro to unlock unlimited meetings, AI search, sentiment analysis, and integrations.' }: ProGateProps) {
   if (plan === 'pro') return <>{children}</>
 
   if (inline) {
@@ -20,16 +22,16 @@ export function ProGate({ plan, feature, children, inline = false }: ProGateProp
         display: 'flex',
         alignItems: 'center',
         gap: '0.75rem',
-        background: '#1a150a',
-        border: '1px solid #c9a96e22',
+        background: 'var(--color-bg-gold-tint)',
+        border: '1px solid var(--color-selection-bg)',
         borderRadius: '8px',
         padding: '0.75rem 1rem',
       }}>
         <span style={{ fontSize: '1rem' }}>⚡</span>
-        <span style={{ fontSize: '0.85rem', color: '#664e2a' }}>
+        <span style={{ fontSize: '0.85rem', color: 'var(--color-gold-dark)' }}>
           {feature ?? 'This feature'} requires Pro.
         </span>
-        <a href="/pricing" style={{ marginLeft: 'auto', fontSize: '0.8rem', color: '#c9a96e', textDecoration: 'none', fontWeight: 600, whiteSpace: 'nowrap' }}>
+        <a href="/pricing" style={{ marginLeft: 'auto', fontSize: '0.8rem', color: 'var(--color-gold)', textDecoration: 'none', fontWeight: 600, whiteSpace: 'nowrap' }}>
           Upgrade →
         </a>
       </div>
@@ -38,27 +40,27 @@ export function ProGate({ plan, feature, children, inline = false }: ProGateProp
 
   return (
     <div style={{
-      background: '#111',
-      border: '1px solid #1f1f1f',
+      background: 'var(--color-bg-secondary)',
+      border: '1px solid var(--color-border)',
       borderRadius: '12px',
       padding: '3rem 2rem',
       textAlign: 'center',
       maxWidth: '440px',
       margin: '0 auto',
     }}>
-      <div style={{ fontSize: '2rem', marginBottom: '1rem' }}>⚡</div>
+      <div style={{ fontSize: '2rem', color: 'var(--color-gold)', marginBottom: '1rem' }}>◎</div>
       <h3 style={{
         fontFamily: '"DM Serif Display", serif',
         fontSize: '1.5rem',
         fontWeight: 400,
-        color: '#f0ede8',
+        color: 'var(--color-text-primary)',
         margin: '0 0 0.75rem',
         letterSpacing: '-0.02em',
       }}>
         {feature ? `${feature} is a Pro feature` : 'Pro feature'}
       </h3>
-      <p style={{ color: '#555', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '2rem' }}>
-        Upgrade to MeetWise Pro to unlock unlimited meetings, AI search, sentiment analysis, and Slack/Notion integrations.
+      <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '2rem' }}>
+        {description}
       </p>
 
       <div style={{ marginBottom: '1rem' }}>

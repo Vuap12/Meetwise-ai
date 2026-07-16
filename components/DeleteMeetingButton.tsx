@@ -25,17 +25,17 @@ export function DeleteMeetingButton({ meetingId }: { meetingId: string }) {
   if (confirm) {
     return (
       <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-        <span style={{ fontSize: '0.8rem', color: '#c96e6e' }}>Delete this meeting?</span>
+        <span style={{ fontSize: '0.8rem', color: 'var(--color-error)' }}>Delete this meeting?</span>
         <button
           onClick={handleDelete}
           disabled={deleting}
-          style={{ background: '#c96e6e', color: '#fff', border: 'none', borderRadius: '5px', padding: '0.4rem 0.875rem', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}
+          style={{ background: 'var(--color-error)', color: '#fff', border: 'none', borderRadius: '5px', padding: '0.4rem 0.875rem', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}
         >
           {deleting ? 'Deleting…' : 'Yes, delete'}
         </button>
         <button
           onClick={() => setConfirm(false)}
-          style={{ background: 'transparent', border: '1px solid #2a2a2a', color: '#555', borderRadius: '5px', padding: '0.4rem 0.875rem', fontSize: '0.8rem', cursor: 'pointer', fontFamily: 'inherit' }}
+          style={{ background: 'transparent', border: '1px solid var(--color-border-dim)', color: 'var(--color-text-dim)', borderRadius: '5px', padding: '0.4rem 0.875rem', fontSize: '0.8rem', cursor: 'pointer', fontFamily: 'inherit' }}
         >
           Cancel
         </button>
@@ -46,9 +46,9 @@ export function DeleteMeetingButton({ meetingId }: { meetingId: string }) {
   return (
     <button
       onClick={handleDelete}
-      style={{ background: 'transparent', border: '1px solid #2a2a2a', color: '#444', borderRadius: '5px', padding: '0.4rem 0.875rem', fontSize: '0.8rem', cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.1s' }}
-      onMouseOver={e => { (e.currentTarget).style.borderColor = '#c96e6e'; (e.currentTarget).style.color = '#c96e6e' }}
-      onMouseOut={e => { (e.currentTarget).style.borderColor = '#2a2a2a'; (e.currentTarget).style.color = '#444' }}
+      style={{ background: 'transparent', border: '1px solid var(--color-border-dim)', color: 'var(--color-text-faint)', borderRadius: '5px', padding: '0.4rem 0.875rem', fontSize: '0.8rem', cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.1s' }}
+      onMouseOver={e => { (e.currentTarget).style.borderColor = 'var(--color-error)'; (e.currentTarget).style.color = 'var(--color-error)' }}
+      onMouseOut={e => { (e.currentTarget).style.borderColor = 'var(--color-border-dim)'; (e.currentTarget).style.color = 'var(--color-text-faint)' }}
     >
       Delete meeting
     </button>

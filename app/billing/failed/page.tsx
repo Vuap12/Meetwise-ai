@@ -23,9 +23,9 @@ function FailedContent() {
 
         <div style={{
           width: 80, height: 80, borderRadius: '50%',
-          background: '#180a0a', border: '2px solid #c96e6e',
+          background: '#180a0a', border: '2px solid var(--color-error)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: '2rem', margin: '0 auto 2rem', color: '#c96e6e',
+          fontSize: '2rem', margin: '0 auto 2rem', color: 'var(--color-error)',
         }}>✕</div>
 
         <h1 style={{

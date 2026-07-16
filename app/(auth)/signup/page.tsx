@@ -88,7 +88,7 @@ export default function SignupPage() {
           zIndex: 0
         }} />
         <div style={{ textAlign: 'center', maxWidth: '400px', position: 'relative', zIndex: 1 }}>
-          <div style={{ fontSize: '3rem', color: '#6ec98a', marginBottom: '1.5rem' }}>✓</div>
+          <div style={{ fontSize: '3rem', color: 'var(--color-success)', marginBottom: '1.5rem' }}>✓</div>
           <h1 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.75rem', color: '#f0ede8', marginBottom: '1rem', fontWeight: 600 }}>
             Account Created Successfully!
           </h1>
@@ -97,7 +97,7 @@ export default function SignupPage() {
             Please check your inbox (and spam folder) and click the link to activate your account.
           </p>
           <Link href="/login" style={{
-            background: 'linear-gradient(135deg, #c9a96e 0%, #a4844b 100%)',
+            background: `linear-gradient(135deg, #c9a96e 0%, var(--color-gold-dark) 100%)`,
             color: '#0a0a0a',
             padding: '0.75rem 2rem',
             borderRadius: '8px',
@@ -207,13 +207,13 @@ export default function SignupPage() {
             </div>
 
             {error && (
-              <div style={{ background: 'rgba(24, 10, 10, 0.8)', border: '1px solid rgba(201, 110, 110, 0.25)', borderRadius: '8px', padding: '0.75rem 1rem', color: '#c96e6e', fontSize: '0.8rem', lineHeight: 1.5 }}>
+              <div style={{ background: 'rgba(24, 10, 10, 0.8)', border: '1px solid rgba(201, 110, 110, 0.25)', borderRadius: '8px', padding: '0.75rem 1rem', color: 'var(--color-error)', fontSize: '0.8rem', lineHeight: 1.5 }}>
                 {error}
               </div>
             )}
 
             {!isSupabaseConfigured && (
-              <div style={{ background: 'rgba(24, 10, 10, 0.8)', border: '1px solid rgba(201, 110, 110, 0.25)', borderRadius: '8px', padding: '0.75rem 1rem', color: '#c96e6e', fontSize: '0.8rem', lineHeight: 1.5 }}>
+              <div style={{ background: 'rgba(24, 10, 10, 0.8)', border: '1px solid rgba(201, 110, 110, 0.25)', borderRadius: '8px', padding: '0.75rem 1rem', color: 'var(--color-error)', fontSize: '0.8rem', lineHeight: 1.5 }}>
                 Supabase is not configured yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to enable authentication.
               </div>
             )}
@@ -225,7 +225,7 @@ export default function SignupPage() {
                 marginTop: '0.5rem',
                 width: '100%',
                 padding: '0.875rem',
-                background: (loading || !isSupabaseConfigured) ? '#1a1a1a' : 'linear-gradient(135deg, #c9a96e 0%, #a4844b 100%)',
+                background: (loading || !isSupabaseConfigured) ? '#1a1a1a' : `linear-gradient(135deg, #c9a96e 0%, var(--color-gold-dark) 100%)`,
                 color: (loading || !isSupabaseConfigured) ? '#666' : '#0a0a0a',
                 border: 'none',
                 borderRadius: '8px',

@@ -23,18 +23,18 @@ export default async function DashboardLayout({ children }: { children: React.Re
   ]
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', background: '#0a0a0a', fontFamily: '"DM Sans", sans-serif' }}>
+    <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--color-bg-base)', fontFamily: '"DM Sans", sans-serif' }}>
       {/* Sidebar */}
       <nav style={{
         width: '220px',
         flexShrink: 0,
-        background: '#0d0d0d',
-        borderRight: '1px solid #1a1a1a',
+        background: 'var(--color-bg-modal)',
+        borderRight: '1px solid var(--color-border-faint)',
         display: 'flex',
         flexDirection: 'column',
         padding: '1.5rem 1rem',
       }}>
-        <div style={{ fontFamily: '"DM Serif Display", serif', fontSize: '1.25rem', color: '#f0ede8', letterSpacing: '-0.02em', marginBottom: '2rem', paddingLeft: '0.5rem' }}>
+        <div style={{ fontFamily: '"DM Serif Display", serif', fontSize: '1.25rem', color: 'var(--color-text-primary)', letterSpacing: '-0.02em', marginBottom: '2rem', paddingLeft: '0.5rem' }}>
           meetwise
         </div>
 
@@ -47,14 +47,14 @@ export default async function DashboardLayout({ children }: { children: React.Re
               padding: '0.6rem 0.75rem',
               borderRadius: '6px',
               textDecoration: 'none',
-              color: '#666',
+              color: 'var(--color-text-muted)',
               fontSize: '0.875rem',
               transition: 'all 0.1s',
             }}>
-              <span style={{ fontSize: '0.9rem', color: '#444' }}>{item.icon}</span>
+              <span style={{ fontSize: '0.9rem', color: 'var(--color-text-faint)' }}>{item.icon}</span>
               {item.label}
               {item.pro && profile?.plan === 'free' && (
-                <span style={{ marginLeft: 'auto', fontSize: '0.65rem', background: '#1a150a', color: '#c9a96e', border: '1px solid #c9a96e33', padding: '0.1rem 0.4rem', borderRadius: '3px' }}>
+                <span style={{ marginLeft: 'auto', fontSize: '0.65rem', background: 'var(--color-bg-gold-tint)', color: 'var(--color-gold)', border: '1px solid var(--color-selection-bg)', padding: '0.1rem 0.4rem', borderRadius: '3px' }}>
                   Pro
                 </span>
               )}
@@ -63,22 +63,22 @@ export default async function DashboardLayout({ children }: { children: React.Re
         </div>
 
         {/* Plan badge */}
-        <div style={{ borderTop: '1px solid #1a1a1a', paddingTop: '1rem', marginTop: '1rem' }}>
+        <div style={{ borderTop: '1px solid var(--color-border-faint)', paddingTop: '1rem', marginTop: '1rem' }}>
           {profile?.plan === 'free' && (
             <Link href="/pricing" style={{
               display: 'block',
-              background: '#1a150a',
-              border: '1px solid #c9a96e33',
+              background: 'var(--color-bg-gold-tint)',
+              border: '1px solid var(--color-selection-bg)',
               borderRadius: '6px',
               padding: '0.75rem',
               textDecoration: 'none',
               marginBottom: '0.75rem',
             }}>
-              <div style={{ fontSize: '0.75rem', color: '#c9a96e', fontWeight: 600 }}>Upgrade to Pro</div>
+              <div style={{ fontSize: '0.75rem', color: 'var(--color-gold)', fontWeight: 600 }}>Upgrade to Pro</div>
               <div style={{ fontSize: '0.7rem', color: '#664e2a', marginTop: '0.25rem' }}>Unlock search, sentiment & more</div>
             </Link>
           )}
-          <div style={{ fontSize: '0.75rem', color: '#666', paddingLeft: '0.25rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', paddingLeft: '0.25rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {profile?.email}
           </div>
           <LogoutButton />
