@@ -208,7 +208,7 @@ export function SettingsClient({ profile, email, payments }: Props) {
                     MeetWise {p.plan}
                   </div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--color-text-faint)', marginTop: '0.15rem' }}>
-                    {new Date(p.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                    {new Date(p.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })}
                     {p.razorpay_payment_id && (
                       <span style={{ marginLeft: '0.5rem', color: 'var(--color-text-ghost)' }}>· {p.razorpay_payment_id}</span>
                     )}

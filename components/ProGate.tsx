@@ -9,7 +9,6 @@ interface ProGateProps {
   feature?: string          // label shown in the upgrade prompt
   children: React.ReactNode
   inline?: boolean          // if true, shows a compact inline lock instead of full overlay
-}
   description?: string
 }
 
