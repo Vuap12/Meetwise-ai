@@ -70,14 +70,14 @@ export default function UploadPage() {
 
   return (
     <div style={{ fontFamily: '"DM Sans", sans-serif', padding: '3rem', maxWidth: '680px', margin: '0 auto' }}>
-      <a href="/dashboard" style={{ fontSize: '0.8rem', color: '#444', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', marginBottom: '2rem' }}>
+      <a href="/dashboard" style={{ fontSize: '0.8rem', color: 'var(--color-text-faint)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', marginBottom: '2rem' }}>
         ← Back
       </a>
 
-      <h1 style={{ fontFamily: '"DM Serif Display", serif', fontSize: '2rem', fontWeight: 400, color: '#f0ede8', margin: '0 0 0.5rem', letterSpacing: '-0.02em' }}>
+      <h1 style={{ fontFamily: '"DM Serif Display", serif', fontSize: '2rem', fontWeight: 400, color: 'var(--color-text-primary)', margin: '0 0 0.5rem', letterSpacing: '-0.02em' }}>
         Upload a recording
       </h1>
-      <p style={{ color: '#555', fontSize: '0.9rem', margin: '0 0 2.5rem' }}>
+      <p style={{ color: 'var(--color-text-dim)', fontSize: '0.9rem', margin: '0 0 2.5rem' }}>
         Supports MP3, MP4, M4A, WAV, WebM, OGG — up to 100 MB
       </p>
 
@@ -88,13 +88,13 @@ export default function UploadPage() {
         onDrop={onDrop}
         onClick={() => inputRef.current?.click()}
         style={{
-          border: `2px dashed ${dragging ? '#c9a96e' : file ? '#6ec98a' : '#2a2a2a'}`,
+          border: `2px dashed ${dragging ? '#c9a96e' : file ? 'var(--color-success)' : '#2a2a2a'}`,
           borderRadius: '12px',
           padding: '3rem 2rem',
           textAlign: 'center',
           cursor: 'pointer',
           marginBottom: '1.5rem',
-          background: dragging ? '#1a150a' : file ? '#0a180e' : '#111',
+          background: dragging ? 'var(--color-bg-gold-tint)' : file ? '#0a180e' : 'var(--color-bg-surface)',
           transition: 'all 0.15s',
         }}
       >
@@ -108,23 +108,23 @@ export default function UploadPage() {
         {file ? (
           <div>
             <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>✓</div>
-            <div style={{ color: '#6ec98a', fontWeight: 600 }}>{file.name}</div>
+            <div style={{ color: 'var(--color-success)', fontWeight: 600 }}>{file.name}</div>
             <div style={{ color: '#444', fontSize: '0.8rem', marginTop: '0.25rem' }}>
               {(file.size / 1024 / 1024).toFixed(1)} MB — click to change
             </div>
           </div>
         ) : (
           <div>
-            <div style={{ fontSize: '2rem', color: '#333', marginBottom: '0.75rem' }}>◎</div>
-            <div style={{ color: '#888', fontWeight: 500 }}>Drop your audio file here</div>
-            <div style={{ color: '#444', fontSize: '0.8rem', marginTop: '0.25rem' }}>or click to browse</div>
+            <div style={{ fontSize: '2rem', color: 'var(--color-text-ghost)', marginBottom: '0.75rem' }}>◎</div>
+            <div style={{ color: 'var(--color-text-secondary)', fontWeight: 500 }}>Drop your audio file here</div>
+            <div style={{ color: 'var(--color-text-faint)', fontSize: '0.8rem', marginTop: '0.25rem' }}>or click to browse</div>
           </div>
         )}
       </div>
 
       {/* Title input */}
       <div style={{ marginBottom: '1.5rem' }}>
-        <label style={{ display: 'block', fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#555', marginBottom: '0.5rem' }}>
+        <label style={{ display: 'block', fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--color-text-dim)', marginBottom: '0.5rem' }}>
           Meeting title
         </label>
         <input
@@ -134,11 +134,11 @@ export default function UploadPage() {
           placeholder="e.g. Q3 planning call"
           style={{
             width: '100%',
-            background: '#111',
-            border: '1px solid #2a2a2a',
+            background: 'var(--color-bg-surface)',
+            border: '1px solid var(--color-border-dim)',
             borderRadius: '8px',
             padding: '0.875rem 1rem',
-            color: '#f0ede8',
+            color: 'var(--color-text-primary)',
             fontSize: '0.95rem',
             fontFamily: '"DM Sans", sans-serif',
             outline: 'none',
@@ -148,7 +148,7 @@ export default function UploadPage() {
       </div>
 
       {error && (
-        <div style={{ background: '#180a0a', border: '1px solid #c96e6e33', borderRadius: '8px', padding: '1rem', color: '#c96e6e', fontSize: '0.875rem', marginBottom: '1.5rem' }}>
+        <div style={{ background: 'var(--color-bg-error-tint)', border: '1px solid #c96e6e33', borderRadius: '8px', padding: '1rem', color: 'var(--color-error)', fontSize: '0.875rem', marginBottom: '1.5rem' }}>
           {error}
         </div>
       )}
@@ -159,8 +159,8 @@ export default function UploadPage() {
         style={{
           width: '100%',
           padding: '1rem',
-          background: file && !uploading ? '#c9a96e' : '#1a1a1a',
-          color: file && !uploading ? '#0a0a0a' : '#333',
+          background: file && !uploading ? 'var(--color-gold)' : 'var(--color-bg-raised)',
+          color: file && !uploading ? 'var(--color-bg-base)' : 'var(--color-text-ghost)',
           border: 'none',
           borderRadius: '8px',
           fontSize: '1rem',
@@ -173,8 +173,8 @@ export default function UploadPage() {
         {uploading ? 'Uploading…' : 'Upload & analyze →'}
       </button>
 
-      <div style={{ marginTop: '1.5rem', padding: '1rem', background: '#0d0d0d', borderRadius: '8px', border: '1px solid #1a1a1a', fontSize: '0.8rem', color: '#444' }}>
-        <strong style={{ color: '#555' }}>Processing takes 1–3 minutes</strong> depending on length.
+      <div style={{ marginTop: '1.5rem', padding: '1rem', background: 'var(--color-bg-modal)', borderRadius: '8px', border: '1px solid var(--color-border-faint)', fontSize: '0.8rem', color: 'var(--color-text-faint)' }}>
+        <strong style={{ color: 'var(--color-text-dim)' }}>Processing takes 1–3 minutes</strong> depending on length.
         You'll be taken to the meeting page. We'll run transcription, summary, action items, sentiment, and search indexing in the background.
       </div>
     </div>

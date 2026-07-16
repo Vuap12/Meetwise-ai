@@ -40,9 +40,9 @@ export default async function DashboardPage() {
       padding: '3rem',
       maxWidth: '1000px',
       margin: '0 auto',
-      background: '#0a0a0a',
+      background: 'var(--color-bg-base)',
       minHeight: '100vh',
-      color: '#f0ede8'
+      color: 'var(--color-text-primary)'
     }}>
       <style dangerouslySetInnerHTML={{ __html: `
         .dash-card {
@@ -67,8 +67,8 @@ export default async function DashboardPage() {
           background: rgba(25, 25, 25, 0.8);
         }
         .btn-new-meeting {
-          background: linear-gradient(135deg, #c9a96e 0%, #a4844b 100%);
-          color: #0a0a0a;
+          background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+          color: var(--color-bg-base);
           box-shadow: 0 4px 12px rgba(201, 169, 110, 0.15);
           transition: all 0.2s ease;
         }
@@ -101,11 +101,11 @@ export default async function DashboardPage() {
         <div>
           <Greeting name={profile?.full_name} />
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '0.5rem' }}>
-            <span style={{ fontSize: '0.8rem', background: profile?.plan === 'pro' ? 'rgba(201,169,110,0.1)' : 'rgba(255,255,255,0.05)', color: profile?.plan === 'pro' ? '#c9a96e' : '#888', border: profile?.plan === 'pro' ? '1px solid rgba(201,169,110,0.2)' : '1px solid rgba(255,255,255,0.1)', padding: '0.15rem 0.5rem', borderRadius: '4px', textTransform: 'capitalize', fontWeight: 600 }}>
+            <span style={{ fontSize: '0.8rem', background: profile?.plan === 'pro' ? 'rgba(201,169,110,0.1)' : 'rgba(255,255,255,0.05)', color: profile?.plan === 'pro' ? 'var(--color-gold)' : 'var(--color-text-secondary)', border: profile?.plan === 'pro' ? '1px solid rgba(201,169,110,0.2)' : '1px solid rgba(255,255,255,0.1)', padding: '0.15rem 0.5rem', borderRadius: '4px', textTransform: 'capitalize', fontWeight: 600 }}>
               {profile?.plan === 'pro' ? 'Pro Plan' : 'Free Plan'}
             </span>
-            <span style={{ color: '#333' }}>•</span>
-            <span style={{ color: '#666', fontSize: '0.85rem' }}>
+            <span style={{ color: 'var(--color-text-ghost)' }}>•</span>
+            <span style={{ color: 'var(--color-text-muted)', fontSize: '0.85rem' }}>
               {profile?.plan === 'free' ? `${meetingsUsed} of ${meetingsLimit} monthly meetings used` : 'Unlimited meetings'}
             </span>
           </div>
@@ -113,8 +113,8 @@ export default async function DashboardPage() {
           {/* Usage progress bar for Free users */}
           {profile?.plan === 'free' && (
             <div style={{ marginTop: '0.75rem', width: '200px' }}>
-              <div style={{ background: '#1a1a1a', height: '4px', borderRadius: '2px', overflow: 'hidden' }}>
-                <div style={{ width: `${usagePercentage}%`, height: '100%', background: usagePercentage >= 100 ? '#c96e6e' : '#c9a96e', borderRadius: '2px' }} />
+              <div style={{ background: 'var(--color-bg-raised)', height: '4px', borderRadius: '2px', overflow: 'hidden' }}>
+                <div style={{ width: `${usagePercentage}%`, height: '100%', background: usagePercentage >= 100 ? 'var(--color-error)' : 'var(--color-gold)', borderRadius: '2px' }} />
               </div>
             </div>
           )}
@@ -139,8 +139,8 @@ export default async function DashboardPage() {
           { label: 'Open Action Items', value: openActions },
         ].map((s, i) => (
           <div key={i} className="dash-card">
-            <div style={{ fontSize: '2.25rem', fontWeight: 800, color: '#f0ede8', letterSpacing: '-0.03em', fontFamily: 'Outfit, sans-serif' }}>{s.value}</div>
-            <div style={{ fontSize: '0.75rem', color: '#666', marginTop: '0.25rem', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>{s.label}</div>
+            <div style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--color-text-primary)', letterSpacing: '-0.03em', fontFamily: 'Outfit, sans-serif' }}>{s.value}</div>
+            <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginTop: '0.25rem', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>{s.label}</div>
           </div>
         ))}
       </div>
@@ -154,10 +154,10 @@ export default async function DashboardPage() {
           borderRadius: '10px',
           padding: '0.875rem 1.25rem',
           textDecoration: 'none',
-          color: '#555',
+          color: 'var(--color-text-dim)',
           fontSize: '0.9rem',
         }}>
-          <span style={{ fontSize: '1.1rem', color: '#c9a96e' }}>⌕</span>
+          <span style={{ fontSize: '1.1rem', color: 'var(--color-gold)' }}>⌕</span>
           Search across all your meetings…
           <span style={{ marginLeft: 'auto', fontSize: '0.7rem', background: 'rgba(255,255,255,0.03)', color: '#888', padding: '0.2rem 0.5rem', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.06)' }}>
             {profile?.plan === 'free' ? '⚡ Pro Feature' : '⌘K'}
@@ -166,7 +166,7 @@ export default async function DashboardPage() {
       </div>
 
       {/* Meetings List Header */}
-      <h3 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.1rem', fontWeight: 600, color: '#f0ede8', marginBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.02)', paddingBottom: '0.5rem' }}>
+      <h3 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.1rem', fontWeight: 600, color: 'var(--color-text-primary)', marginBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.02)', paddingBottom: '0.5rem' }}>
         Recent Meetings
       </h3>
 
@@ -175,8 +175,8 @@ export default async function DashboardPage() {
         {(!meetings || meetings.length === 0) && (
           <div style={{ textAlign: 'center', padding: '5rem 2rem', color: '#444', border: '1px dashed rgba(255,255,255,0.05)', borderRadius: '12px', background: 'rgba(18,18,18,0.2)' }}>
             <div style={{ fontSize: '2.5rem', color: 'rgba(201,169,110,0.3)', marginBottom: '1.25rem' }}>◎</div>
-            <h4 style={{ fontSize: '1.05rem', margin: '0 0 0.5rem', color: '#888', fontWeight: 600 }}>No meetings yet</h4>
-            <p style={{ fontSize: '0.85rem', color: '#555', margin: '0 0 2rem', maxWidth: '300px', marginInline: 'auto' }}>
+            <h4 style={{ fontSize: '1.05rem', margin: '0 0 0.5rem', color: 'var(--color-text-secondary)', fontWeight: 600 }}>No meetings yet</h4>
+            <p style={{ fontSize: '0.85rem', color: 'var(--color-text-dim)', margin: '0 0 2rem', maxWidth: '300px', marginInline: 'auto' }}>
               Upload your first recording or meeting notes to unlock transcripts, summaries, and action items.
             </p>
             <Link href="/upload" className="btn-new-meeting" style={{

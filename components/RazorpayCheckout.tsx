@@ -155,7 +155,7 @@ export function RazorpayCheckout({ plan = 'pro', children, style }: RazorpayChec
         {loading ? 'Opening payment…' : (children ?? 'Upgrade to Pro — ₹1,499/mo')}
       </button>
       {error && (
-        <p style={{ color: '#c96e6e', fontSize: '0.8rem', marginTop: '0.5rem', textAlign: 'center' }}>
+        <p style={{ color: 'var(--color-error)', fontSize: '0.8rem', marginTop: '0.5rem', textAlign: 'center' }}>
           {error}
         </p>
       )}

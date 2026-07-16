@@ -148,19 +148,19 @@ export default function LoginPage() {
             </div>
 
             {error && (
-              <div style={{ background: 'rgba(24, 10, 10, 0.8)', border: '1px solid rgba(201, 110, 110, 0.25)', borderRadius: '8px', padding: '0.75rem 1rem', color: '#c96e6e', fontSize: '0.8rem', lineHeight: 1.5 }}>
+              <div style={{ background: 'rgba(24, 10, 10, 0.8)', border: '1px solid rgba(201, 110, 110, 0.25)', borderRadius: '8px', padding: '0.75rem 1rem', color: 'var(--color-error)', fontSize: '0.8rem', lineHeight: 1.5 }}>
                 {error}
               </div>
             )}
 
             {info && (
-              <div style={{ background: 'rgba(10, 26, 14, 0.8)', border: '1px solid rgba(110, 201, 138, 0.25)', borderRadius: '8px', padding: '0.75rem 1rem', color: '#6ec98a', fontSize: '0.8rem', lineHeight: 1.5 }}>
+              <div style={{ background: 'rgba(10, 26, 14, 0.8)', border: '1px solid rgba(110, 201, 138, 0.25)', borderRadius: '8px', padding: '0.75rem 1rem', color: 'var(--color-success)', fontSize: '0.8rem', lineHeight: 1.5 }}>
                 {info}
               </div>
             )}
 
             {!isSupabaseConfigured && (
-              <div style={{ background: 'rgba(24, 10, 10, 0.8)', border: '1px solid rgba(201, 110, 110, 0.25)', borderRadius: '8px', padding: '0.75rem 1rem', color: '#c96e6e', fontSize: '0.8rem', lineHeight: 1.5 }}>
+              <div style={{ background: 'rgba(24, 10, 10, 0.8)', border: '1px solid rgba(201, 110, 110, 0.25)', borderRadius: '8px', padding: '0.75rem 1rem', color: 'var(--color-error)', fontSize: '0.8rem', lineHeight: 1.5 }}>
                 Supabase is not configured yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to enable authentication.
               </div>
             )}
@@ -172,7 +172,7 @@ export default function LoginPage() {
                 marginTop: '0.5rem',
                 width: '100%',
                 padding: '0.875rem',
-                background: (loading || !isSupabaseConfigured) ? '#1a1a1a' : 'linear-gradient(135deg, #c9a96e 0%, #a4844b 100%)',
+                background: (loading || !isSupabaseConfigured) ? '#1a1a1a' : `linear-gradient(135deg, #c9a96e 0%, var(--color-gold-dark) 100%)`,
                 color: (loading || !isSupabaseConfigured) ? '#666' : '#0a0a0a',
                 border: 'none',
                 borderRadius: '8px',

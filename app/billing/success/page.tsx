@@ -33,9 +33,9 @@ export default async function PaymentSuccessPage() {
 
         <div style={{
           width: 80, height: 80, borderRadius: '50%',
-          background: '#0a180e', border: '2px solid #6ec98a',
+          background: '#0a180e', border: '2px solid var(--color-success)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: '2rem', margin: '0 auto 2rem', color: '#6ec98a',
+          fontSize: '2rem', margin: '0 auto 2rem', color: 'var(--color-success)',
         }}>✓</div>
 
         <h1 style={{

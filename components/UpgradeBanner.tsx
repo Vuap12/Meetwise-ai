@@ -21,22 +21,20 @@ function UpgradeBannerInner() {
 
   return (
     <div style={{
-      background: '#0a180e',
-      border: '1px solid #6ec98a33',
-      borderRadius: '10px',
-      padding: '1rem 1.5rem',
+      background: 'var(--color-bg-success-tint)',
+      border: '1px solid #6ec98a22',
+      borderRadius: '8px',
+      padding: '1rem 1.25rem',
       marginBottom: '1.5rem',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: '1rem',
+      gap: '0.5rem',
+      flexWrap: 'wrap',
+      fontSize: '0.875rem'
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-        <span style={{ color: '#6ec98a', fontSize: '1.25rem' }}>✓</span>
-        <div>
-          <div style={{ color: '#6ec98a', fontWeight: 600, fontSize: '0.9rem' }}>You're upgraded!</div>
-          <div style={{ color: '#3a6e4a', fontSize: '0.8rem', marginTop: '0.1rem' }}>All Pro features are now unlocked.</div>
-        </div>
+        <span style={{ color: 'var(--color-success)' }}>✓ You're on the Pro plan — all features are unlocked.</span>
       </div>
       <button
         onClick={() => setShow(false)}

@@ -4,8 +4,8 @@ export default function LandingPage() {
   return (
     <main className="landing-container" style={{
       fontFamily: '"DM Sans", sans-serif',
-      background: '#040404',
-      color: '#f0ede8',
+      background: 'var(--color-bg-deep)',
+      color: 'var(--color-text-primary)',
       minHeight: '100vh',
       overflowX: 'hidden',
       position: 'relative'
@@ -75,7 +75,7 @@ export default function LandingPage() {
         
         /* Interactive buttons */
         .btn-primary {
-          background: linear-gradient(135deg, #c9a96e 0%, #a4844b 100%);
+          background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
           color: #050505;
           font-weight: 600;
           transition: all 0.2s ease;
@@ -89,7 +89,7 @@ export default function LandingPage() {
         .btn-secondary {
           background: rgba(255, 255, 255, 0.03);
           border: 1px solid rgba(255, 255, 255, 0.08);
-          color: #f0ede8;
+          color: var(--color-text-primary);
           font-weight: 500;
           transition: all 0.2s ease;
         }
@@ -111,8 +111,8 @@ export default function LandingPage() {
           top: -12px;
           left: 50%;
           transform: translateX(-50%);
-          background: #c9a96e;
-          color: #0a0a0a;
+          background: var(--color-gold);
+          color: var(--color-bg-base);
           font-size: 0.65rem;
           font-weight: 800;
           letter-spacing: 0.15em;
@@ -161,16 +161,16 @@ export default function LandingPage() {
         alignItems: 'center',
         padding: '1.25rem 3rem',
       }}>
-        <div className="heading-font" style={{ fontSize: '1.4rem', fontWeight: 700, letterSpacing: '-0.02em', color: '#f0ede8', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span style={{ color: '#c9a96e' }}>◎</span> meetwise
+        <div className="heading-font" style={{ fontSize: '1.4rem', fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--color-text-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <span style={{ color: 'var(--color-gold)' }}>◎</span> meetwise
         </div>
-        <div className="nav-links" style={{ display: 'flex', gap: '2rem', alignItems: 'center', fontSize: '0.9rem', color: '#888' }}>
-          <a href="#features" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }}>Features</a>
-          <a href="#how-it-works" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }}>How it works</a>
-          <a href="#pricing" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }}>Pricing</a>
-          <Link href="/contact" style={{ color: '#888', textDecoration: 'none', transition: 'color 0.2s' }}>Support</Link>
-          <span style={{ color: '#222' }}>|</span>
-          <Link href="/login" style={{ color: '#f0ede8', textDecoration: 'none', transition: 'color 0.2s' }}>Log in</Link>
+        <div className="nav-links" style={{ display: 'flex', gap: '2rem', alignItems: 'center', fontSize: '0.9rem', color: 'var(--color-text-secondary)' }}>
+          <a href="#features" style={{ color: 'var(--color-text-secondary)', textDecoration: 'none', transition: 'color 0.2s' }}>Features</a>
+          <a href="#how-it-works" style={{ color: 'var(--color-text-secondary)', textDecoration: 'none', transition: 'color 0.2s' }}>How it works</a>
+          <a href="#pricing" style={{ color: 'var(--color-text-secondary)', textDecoration: 'none', transition: 'color 0.2s' }}>Pricing</a>
+          <Link href="/contact" style={{ color: 'var(--color-text-secondary)', textDecoration: 'none', transition: 'color 0.2s' }}>Support</Link>
+          <span style={{ color: 'var(--color-border-ghost)' }}>|</span>
+          <Link href="/login" style={{ color: 'var(--color-text-primary)', textDecoration: 'none', transition: 'color 0.2s' }}>Log in</Link>
           <Link href="/signup" className="btn-primary" style={{
             padding: '0.5rem 1.25rem',
             borderRadius: '8px',
@@ -195,7 +195,7 @@ export default function LandingPage() {
           border: '1px solid rgba(201, 169, 110, 0.15)',
           padding: '0.4rem 1rem',
           borderRadius: '20px',
-          color: '#c9a96e',
+          color: 'var(--color-gold)',
           fontSize: '0.75rem',
           fontWeight: 600,
           letterSpacing: '0.05em',
@@ -211,11 +211,11 @@ export default function LandingPage() {
           fontWeight: 800,
           letterSpacing: '-0.03em',
           marginBottom: '1.5rem',
-          color: '#f0ede8',
+          color: 'var(--color-text-primary)',
         }}>
           Turn every meeting into <br className="nav-links" />
           <span style={{
-            background: 'linear-gradient(135deg, #c9a96e 0%, #f0ede8 100%)',
+            background: 'linear-gradient(135deg, var(--color-gold) 0%, var(--color-text-primary) 100%)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent'
           }}>searchable knowledge.</span>
@@ -252,7 +252,7 @@ export default function LandingPage() {
           </Link>
         </div>
 
-        <div style={{ marginTop: '1.5rem', fontSize: '0.8rem', color: '#555', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <div style={{ marginTop: '1.5rem', fontSize: '0.8rem', color: 'var(--color-text-dim)', display: 'flex', alignItems: 'center', gap: '1rem' }}>
           <span>✓ 3 free meetings/month</span>
           <span>•</span>
           <span>✓ No credit card required</span>
@@ -262,7 +262,7 @@ export default function LandingPage() {
       {/* Feature Section */}
       <section id="features" style={{ padding: '6rem 2rem', maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
         <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-          <h2 className="heading-font" style={{ fontSize: '2.25rem', fontWeight: 700, color: '#f0ede8', marginBottom: '1rem' }}>
+          <h2 className="heading-font" style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: '1rem' }}>
             Built for modern professional workflows
           </h2>
           <p style={{ color: '#777', maxWidth: '600px', margin: '0 auto', fontSize: '1rem' }}>
@@ -276,41 +276,41 @@ export default function LandingPage() {
           gap: '2rem',
         }}>
           <div className="glass-card">
-            <div style={{ fontSize: '1.75rem', color: '#c9a96e', marginBottom: '1rem' }}>◎</div>
-            <h3 className="heading-font" style={{ fontSize: '1.25rem', fontWeight: 600, color: '#f0ede8', marginBottom: '0.75rem' }}>
+            <div style={{ fontSize: '1.75rem', color: 'var(--color-gold)', marginBottom: '1rem' }}>◎</div>
+            <h3 className="heading-font" style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--color-text-primary)', marginBottom: '0.75rem' }}>
               Accurate Transcripts
             </h3>
-            <p style={{ fontSize: '0.9rem', color: '#888', lineHeight: 1.6 }}>
+            <p style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
               Whisper-powered audio processing converts voice into precise text. It automatically attributes speech to distinct speaker labels.
             </p>
           </div>
 
           <div className="glass-card">
-            <div style={{ fontSize: '1.75rem', color: '#c9a96e', marginBottom: '1rem' }}>✓</div>
-            <h3 className="heading-font" style={{ fontSize: '1.25rem', fontWeight: 600, color: '#f0ede8', marginBottom: '0.75rem' }}>
+            <div style={{ fontSize: '1.75rem', color: 'var(--color-gold)', marginBottom: '1rem' }}>✓</div>
+            <h3 className="heading-font" style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--color-text-primary)', marginBottom: '0.75rem' }}>
               Smart Action Items
             </h3>
-            <p style={{ fontSize: '0.9rem', color: '#888', lineHeight: 1.6 }}>
+            <p style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
               AI extracts explicit and implicit tasks from the transcript, assigning owners, priorities, and deadlines automatically.
             </p>
           </div>
 
           <div className="glass-card">
-            <div style={{ fontSize: '1.75rem', color: '#c9a96e', marginBottom: '1rem' }}>◐</div>
-            <h3 className="heading-font" style={{ fontSize: '1.25rem', fontWeight: 600, color: '#f0ede8', marginBottom: '0.75rem' }}>
+            <div style={{ fontSize: '1.75rem', color: 'var(--color-gold)', marginBottom: '1rem' }}>◐</div>
+            <h3 className="heading-font" style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--color-text-primary)', marginBottom: '0.75rem' }}>
               Sentiment Analytics
             </h3>
-            <p style={{ fontSize: '0.9rem', color: '#888', lineHeight: 1.6 }}>
+            <p style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
               Understand the room. Get sentiment scoring per-speaker and across the entire call to keep track of alignments and concerns.
             </p>
           </div>
 
           <div className="glass-card">
-            <div style={{ fontSize: '1.75rem', color: '#c9a96e', marginBottom: '1rem' }}>⌕</div>
-            <h3 className="heading-font" style={{ fontSize: '1.25rem', fontWeight: 600, color: '#f0ede8', marginBottom: '0.75rem' }}>
+            <div style={{ fontSize: '1.75rem', color: 'var(--color-gold)', marginBottom: '1rem' }}>⌕</div>
+            <h3 className="heading-font" style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--color-text-primary)', marginBottom: '0.75rem' }}>
               Semantic Search
             </h3>
-            <p style={{ fontSize: '0.9rem', color: '#888', lineHeight: 1.6 }}>
+            <p style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
               Don't manually read transcripts. Ask "What did we decide about the launch date?" and search across all meetings instantly.
             </p>
           </div>
@@ -318,10 +318,10 @@ export default function LandingPage() {
       </section>
 
       {/* How it works */}
-      <section id="how-it-works" style={{ padding: '6rem 2rem', background: '#070707', borderTop: '1px solid #111', borderBottom: '1px solid #111' }}>
+      <section id="how-it-works" style={{ padding: '6rem 2rem', background: '#070707', borderTop: '1px solid var(--color-bg-surface)', borderBottom: '1px solid var(--color-bg-surface)' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-            <h2 className="heading-font" style={{ fontSize: '2.25rem', fontWeight: 700, color: '#f0ede8', marginBottom: '1rem' }}>
+            <h2 className="heading-font" style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: '1rem' }}>
               How Meetwise works
             </h2>
             <p style={{ color: '#777', fontSize: '1rem' }}>Three simple steps to unlock your meeting intelligence.</p>
@@ -337,8 +337,8 @@ export default function LandingPage() {
                 <div className="heading-font" style={{ fontSize: '3rem', fontWeight: 800, color: 'rgba(201, 169, 110, 0.1)', marginBottom: '1rem' }}>
                   {step.num}
                 </div>
-                <h3 className="heading-font" style={{ fontSize: '1.25rem', color: '#f0ede8', marginBottom: '0.5rem', fontWeight: 600 }}>{step.title}</h3>
-                <p style={{ fontSize: '0.875rem', color: '#666', lineHeight: 1.6, maxWidth: '280px', margin: '0 auto' }}>{step.desc}</p>
+                <h3 className="heading-font" style={{ fontSize: '1.25rem', color: 'var(--color-text-primary)', marginBottom: '0.5rem', fontWeight: 600 }}>{step.title}</h3>
+                <p style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', lineHeight: 1.6, maxWidth: '280px', margin: '0 auto' }}>{step.desc}</p>
               </div>
             ))}
           </div>
@@ -348,7 +348,7 @@ export default function LandingPage() {
       {/* Pricing Section */}
       <section id="pricing" style={{ padding: '7rem 2rem', maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
         <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-          <h2 className="heading-font" style={{ fontSize: '2.25rem', fontWeight: 700, color: '#f0ede8', marginBottom: '1rem' }}>
+          <h2 className="heading-font" style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: '1rem' }}>
             Sleek plans for any scale
           </h2>
           <p style={{ color: '#777', fontSize: '1rem' }}>Start capturing insights for free, upgrade as your team grows.</p>
@@ -363,26 +363,26 @@ export default function LandingPage() {
         }}>
           {/* Free Plan */}
           <div className="glass-card" style={{ display: 'flex', flexDirection: 'column' }}>
-            <div style={{ fontSize: '1.1rem', fontWeight: 600, color: '#f0ede8', marginBottom: '0.5rem' }}>Free Plan</div>
-            <div style={{ fontSize: '2.5rem', fontWeight: 700, color: '#f0ede8', marginBottom: '0.25rem' }}>
-              ₹0<span style={{ fontSize: '1rem', fontWeight: 400, color: '#666' }}>/month</span>
+            <div style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--color-text-primary)', marginBottom: '0.5rem' }}>Free Plan</div>
+            <div style={{ fontSize: '2.5rem', fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: '0.25rem' }}>
+              ₹0<span style={{ fontSize: '1rem', fontWeight: 400, color: 'var(--color-text-muted)' }}>/month</span>
             </div>
-            <div style={{ fontSize: '0.8rem', color: '#555', marginBottom: '2rem' }}>Up to 3 meetings/month</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--color-text-dim)', marginBottom: '2rem' }}>Up to 3 meetings/month</div>
             
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 3rem', display: 'flex', flexDirection: 'column', gap: '1rem', flexGrow: 1 }}>
-              <li style={{ fontSize: '0.875rem', color: '#888', display: 'flex', gap: '0.5rem' }}>
-                <span style={{ color: '#c9a96e' }}>✓</span> Complete AI Transcription
+              <li style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', display: 'flex', gap: '0.5rem' }}>
+                <span style={{ color: 'var(--color-gold)' }}>✓</span> Complete AI Transcription
               </li>
-              <li style={{ fontSize: '0.875rem', color: '#888', display: 'flex', gap: '0.5rem' }}>
-                <span style={{ color: '#c9a96e' }}>✓</span> TL;DR & Summaries
+              <li style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', display: 'flex', gap: '0.5rem' }}>
+                <span style={{ color: 'var(--color-gold)' }}>✓</span> TL;DR & Summaries
               </li>
-              <li style={{ fontSize: '0.875rem', color: '#888', display: 'flex', gap: '0.5rem' }}>
-                <span style={{ color: '#c9a96e' }}>✓</span> Action Items Extraction
+              <li style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', display: 'flex', gap: '0.5rem' }}>
+                <span style={{ color: 'var(--color-gold)' }}>✓</span> Action Items Extraction
               </li>
-              <li style={{ fontSize: '0.875rem', color: '#333', display: 'flex', gap: '0.5rem', textDecoration: 'line-through' }}>
+              <li style={{ fontSize: '0.875rem', color: 'var(--color-text-ghost)', display: 'flex', gap: '0.5rem', textDecoration: 'line-through' }}>
                 ✕ Per-speaker Sentiment
               </li>
-              <li style={{ fontSize: '0.875rem', color: '#333', display: 'flex', gap: '0.5rem', textDecoration: 'line-through' }}>
+              <li style={{ fontSize: '0.875rem', color: 'var(--color-text-ghost)', display: 'flex', gap: '0.5rem', textDecoration: 'line-through' }}>
                 ✕ AI Semantic Search
               </li>
             </ul>
@@ -401,27 +401,27 @@ export default function LandingPage() {
 
           {/* Pro Plan */}
           <div className="glass-card pricing-pro" style={{ display: 'flex', flexDirection: 'column' }}>
-            <div style={{ fontSize: '1.1rem', fontWeight: 600, color: '#c9a96e', marginBottom: '0.5rem' }}>Pro Plan</div>
-            <div style={{ fontSize: '2.5rem', fontWeight: 700, color: '#f0ede8', marginBottom: '0.25rem' }}>
-              ₹1,499<span style={{ fontSize: '1rem', fontWeight: 400, color: '#666' }}>/month</span>
+            <div style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--color-gold)', marginBottom: '0.5rem' }}>Pro Plan</div>
+            <div style={{ fontSize: '2.5rem', fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: '0.25rem' }}>
+              ₹1,499<span style={{ fontSize: '1rem', fontWeight: 400, color: 'var(--color-text-muted)' }}>/month</span>
             </div>
-            <div style={{ fontSize: '0.8rem', color: '#a4844b', marginBottom: '2rem' }}>Unlimited meetings</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--color-gold-dark)', marginBottom: '2rem' }}>Unlimited meetings</div>
 
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 3rem', display: 'flex', flexDirection: 'column', gap: '1rem', flexGrow: 1 }}>
-              <li style={{ fontSize: '0.875rem', color: '#888', display: 'flex', gap: '0.5rem' }}>
-                <span style={{ color: '#c9a96e' }}>✓</span> <strong>Unlimited</strong> Audio Uploads
+              <li style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', display: 'flex', gap: '0.5rem' }}>
+                <span style={{ color: 'var(--color-gold)' }}>✓</span> <strong>Unlimited</strong> Audio Uploads
               </li>
-              <li style={{ fontSize: '0.875rem', color: '#888', display: 'flex', gap: '0.5rem' }}>
-                <span style={{ color: '#c9a96e' }}>✓</span> Deep Claude summaries
+              <li style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', display: 'flex', gap: '0.5rem' }}>
+                <span style={{ color: 'var(--color-gold)' }}>✓</span> Deep Claude summaries
               </li>
-              <li style={{ fontSize: '0.875rem', color: '#888', display: 'flex', gap: '0.5rem' }}>
-                <span style={{ color: '#c9a96e' }}>✓</span> Per-speaker Sentiment score
+              <li style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', display: 'flex', gap: '0.5rem' }}>
+                <span style={{ color: 'var(--color-gold)' }}>✓</span> Per-speaker Sentiment score
               </li>
-              <li style={{ fontSize: '0.875rem', color: '#888', display: 'flex', gap: '0.5rem' }}>
-                <span style={{ color: '#c9a96e' }}>✓</span> <strong>AI Semantic Search</strong> across calls
+              <li style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', display: 'flex', gap: '0.5rem' }}>
+                <span style={{ color: 'var(--color-gold)' }}>✓</span> <strong>AI Semantic Search</strong> across calls
               </li>
-              <li style={{ fontSize: '0.875rem', color: '#888', display: 'flex', gap: '0.5rem' }}>
-                <span style={{ color: '#c9a96e' }}>✓</span> Priority processing queue
+              <li style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', display: 'flex', gap: '0.5rem' }}>
+                <span style={{ color: 'var(--color-gold)' }}>✓</span> Priority processing queue
               </li>
             </ul>
 
@@ -449,10 +449,10 @@ export default function LandingPage() {
           borderRadius: '24px',
           border: '1px solid rgba(255,255,255,0.02)'
         }}>
-          <h2 className="heading-font" style={{ fontSize: '2rem', fontWeight: 700, color: '#f0ede8', marginBottom: '1.25rem' }}>
+          <h2 className="heading-font" style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: '1.25rem' }}>
             Ready to reclaim your time?
           </h2>
-          <p style={{ color: '#888', maxWidth: '500px', margin: '0 auto 2.5rem', fontSize: '0.95rem', lineHeight: 1.6 }}>
+          <p style={{ color: 'var(--color-text-secondary)', maxWidth: '500px', margin: '0 auto 2.5rem', fontSize: '0.95rem', lineHeight: 1.6 }}>
             Join thousands of product managers, developers, and executives who use Meetwise to stay aligned.
           </p>
           <Link href="/signup" className="btn-primary" style={{
@@ -469,24 +469,24 @@ export default function LandingPage() {
 
       {/* Footer */}
       <footer style={{
-        borderTop: '1px solid #111',
+        borderTop: '1px solid var(--color-bg-surface)',
         padding: '3rem 2rem',
         fontSize: '0.8rem',
-        color: '#444',
+        color: 'var(--color-text-faint)',
       }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem' }}>
           <div>
-            <div className="heading-font" style={{ fontSize: '1.1rem', fontWeight: 700, color: '#888', marginBottom: '0.5rem' }}>
+            <div className="heading-font" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--color-text-secondary)', marginBottom: '0.5rem' }}>
               meetwise
             </div>
             <span>© 2026 MeetWise Inc. All rights reserved.</span>
           </div>
           
           <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
-            <Link href="/privacy" style={{ color: '#444', textDecoration: 'none', transition: 'color 0.2s' }}>Privacy Policy</Link>
-            <Link href="/terms" style={{ color: '#444', textDecoration: 'none', transition: 'color 0.2s' }}>Terms of Service</Link>
-            <Link href="/refund" style={{ color: '#444', textDecoration: 'none', transition: 'color 0.2s' }}>Refund & Cancellation</Link>
-            <Link href="/contact" style={{ color: '#444', textDecoration: 'none', transition: 'color 0.2s' }}>Contact</Link>
+            <Link href="/privacy" style={{ color: 'var(--color-text-faint)', textDecoration: 'none', transition: 'color 0.2s' }}>Privacy Policy</Link>
+            <Link href="/terms" style={{ color: 'var(--color-text-faint)', textDecoration: 'none', transition: 'color 0.2s' }}>Terms of Service</Link>
+            <Link href="/refund" style={{ color: 'var(--color-text-faint)', textDecoration: 'none', transition: 'color 0.2s' }}>Refund & Cancellation</Link>
+            <Link href="/contact" style={{ color: 'var(--color-text-faint)', textDecoration: 'none', transition: 'color 0.2s' }}>Contact</Link>
           </div>
         </div>
       </footer>

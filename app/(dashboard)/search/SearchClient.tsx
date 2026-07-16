@@ -44,14 +44,14 @@ export function SearchClient() {
 
   return (
     <div style={{ fontFamily: '"DM Sans", sans-serif', padding: '3rem', maxWidth: '760px', margin: '0 auto' }}>
-      <a href="/dashboard" style={{ fontSize: '0.8rem', color: '#444', textDecoration: 'none', marginBottom: '2rem', display: 'inline-block' }}>
+      <a href="/dashboard" style={{ fontSize: '0.8rem', color: 'var(--color-text-faint)', textDecoration: 'none', marginBottom: '2rem', display: 'inline-block' }}>
         ← Back
       </a>
 
-      <h1 style={{ fontFamily: '"DM Serif Display", serif', fontSize: '2rem', fontWeight: 400, color: '#f0ede8', margin: '0 0 0.5rem', letterSpacing: '-0.02em' }}>
+      <h1 style={{ fontFamily: '"DM Serif Display", serif', fontSize: '2rem', fontWeight: 400, color: 'var(--color-text-primary)', margin: '0 0 0.5rem', letterSpacing: '-0.02em' }}>
         Search your meetings
       </h1>
-      <p style={{ color: '#555', fontSize: '0.9rem', margin: '0 0 2.5rem' }}>
+      <p style={{ color: 'var(--color-text-dim)', fontSize: '0.9rem', margin: '0 0 2.5rem' }}>
         Ask anything — AI searches across all your past recordings and answers in plain English.
       </p>
 
@@ -64,11 +64,11 @@ export function SearchClient() {
             placeholder="What did we decide about…"
             style={{
               flex: 1,
-              background: '#111',
-              border: '1px solid #2a2a2a',
+              background: 'var(--color-bg-surface)',
+              border: '1px solid var(--color-border-dim)',
               borderRadius: '8px',
               padding: '0.875rem 1rem',
-              color: '#f0ede8',
+              color: 'var(--color-text-primary)',
               fontSize: '0.95rem',
               fontFamily: '"DM Sans", sans-serif',
               outline: 'none',
@@ -76,8 +76,8 @@ export function SearchClient() {
           />
           <button type="submit" disabled={loading || !query.trim()} style={{
             padding: '0.875rem 1.5rem',
-            background: query.trim() && !loading ? '#c9a96e' : '#1a1a1a',
-            color: query.trim() && !loading ? '#0a0a0a' : '#333',
+            background: query.trim() && !loading ? 'var(--color-gold)' : 'var(--color-bg-raised)',
+            color: query.trim() && !loading ? 'var(--color-bg-base)' : 'var(--color-text-ghost)',
             border: 'none',
             borderRadius: '8px',
             fontWeight: 700,
@@ -93,7 +93,7 @@ export function SearchClient() {
       {/* Suggestions */}
       {!result && !loading && (
         <div style={{ marginBottom: '2rem' }}>
-          <div style={{ fontSize: '0.75rem', color: '#333', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.75rem' }}>
+          <div style={{ fontSize: '0.75rem', color: 'var(--color-text-ghost)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.75rem' }}>
             Try asking
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
@@ -103,7 +103,7 @@ export function SearchClient() {
                 border: '1px solid #1f1f1f',
                 borderRadius: '6px',
                 padding: '0.6rem 1rem',
-                color: '#555',
+                color: 'var(--color-text-dim)',
                 fontSize: '0.875rem',
                 textAlign: 'left',
                 cursor: 'pointer',
@@ -117,13 +117,13 @@ export function SearchClient() {
       )}
 
       {error && (
-        <div style={{ background: '#180a0a', border: '1px solid #c96e6e33', borderRadius: '8px', padding: '1rem', color: '#c96e6e', fontSize: '0.875rem', marginBottom: '1.5rem' }}>
+        <div style={{ background: 'var(--color-bg-error-tint)', border: '1px solid #c96e6e33', borderRadius: '8px', padding: '1rem', color: 'var(--color-error)', fontSize: '0.875rem', marginBottom: '1.5rem' }}>
           {error}
         </div>
       )}
 
       {loading && (
-        <div style={{ textAlign: 'center', padding: '3rem', color: '#444' }}>
+        <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--color-text-faint)' }}>
           <div style={{ fontSize: '0.9rem' }}>Searching across your meetings…</div>
         </div>
       )}
@@ -132,7 +132,7 @@ export function SearchClient() {
         <div>
           {/* AI answer */}
           <div style={{ background: '#111', border: '1px solid #1f1f1f', borderRadius: '10px', padding: '1.5rem', marginBottom: '1.5rem' }}>
-            <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#c9a96e', marginBottom: '0.75rem' }}>
+            <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-gold)', marginBottom: '0.75rem' }}>
               AI answer
             </div>
             <p style={{ color: '#d0cdc8', fontSize: '0.95rem', lineHeight: 1.8, margin: 0 }}>{result.answer}</p>
@@ -141,23 +141,23 @@ export function SearchClient() {
           {/* Sources */}
           {result.sources?.length > 0 && (
             <div>
-              <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#333', marginBottom: '0.75rem' }}>
+              <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-text-ghost)', marginBottom: '0.75rem' }}>
                 From {result.sources.length} meeting{result.sources.length > 1 ? 's' : ''}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 {result.sources.map((source: any, i: number) => (
                   <a key={i} href={`/meetings/${source.meeting_id}`} style={{
-                    background: '#0d0d0d',
-                    border: '1px solid #1a1a1a',
+                    background: 'var(--color-bg-modal)',
+                    border: '1px solid var(--color-border-faint)',
                     borderRadius: '6px',
                     padding: '0.875rem 1rem',
                     textDecoration: 'none',
                     display: 'block',
                   }}>
-                    <div style={{ fontSize: '0.8rem', color: '#c9a96e', marginBottom: '0.25rem' }}>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--color-gold)', marginBottom: '0.25rem' }}>
                       {source.meeting?.title ?? 'Meeting'} · {Math.round(source.similarity * 100)}% match
                     </div>
-                    <div style={{ fontSize: '0.8rem', color: '#444', lineHeight: 1.6, overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--color-text-faint)', lineHeight: 1.6, overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
                       {source.chunk_text}
                     </div>
                   </a>

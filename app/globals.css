@@ -10,6 +10,49 @@
   /* Font variables injected by next/font/google in layout.tsx */
   --font-sans:  var(--font-dm-sans,  'DM Sans', system-ui, sans-serif);
   --font-serif: var(--font-dm-serif, 'DM Serif Display', Georgia, serif);
+
+  /* ── Brand / Gold ── */
+  --color-gold:       #c9a96e;   /* primary brand gold (30+ uses across all files) */
+  --color-gold-light: #fc9a6e;   /* kept for backward compat */
+  --color-gold-dark:  #a4844b;   /* gradient end */
+
+  /* ── Semantic status ── */
+  --color-success:    #6ec98a;
+  --color-error:      #c96e6e;
+
+  /* ── Text palette ── */
+  --color-text-primary:   #f0ede8;  /* headings & body on dark (25+ uses) */
+  --color-text-secondary: #888;     /* subtext (15+ uses) */
+  --color-text-muted:     #666;     /* faint labels (10+ uses) */
+  --color-text-dim:       #555;     /* dimmer muted text (15+ uses) */
+  --color-text-faint:     #444;     /* very faint / metadata (15+ uses) */
+  --color-text-ghost:     #333;     /* near-invisible accents (8+ uses) */
+
+  /* ── Background palette ── */
+  --color-bg-base:       #0a0a0a;  /* main app background (20+ uses) */
+  --color-bg-deep:       #040404;  /* auth page deep background (3 uses) */
+  --color-bg-surface:    #111;     /* card / panel surface (10+ uses) */
+  --color-bg-raised:     #1a1a1a;  /* slightly lighter surface (10+ uses) */
+  --color-bg-subtle:     #0d0d0d;  /* input / row background (5+ uses) */
+  --color-bg-overlay:    #0e0e0e;  /* contact info card */
+  --color-bg-modal:      #0f0f0f;  /* logout modal / pricing column */
+  --color-bg-near-black: #141414;  /* pro pricing column */
+
+  /* ── Border palette ── */
+  --color-border-subtle: #1f1f1f;  /* card borders (7+ uses) */
+  --color-border-dim:    #2a2a2a;  /* input borders (7+ uses) */
+  --color-border-faint:  #1a1a1a;  /* dividers / section borders (5+ uses) */
+  --color-border-ghost:  #222;     /* free-plan divider */
+
+  /* ── Tinted backgrounds ── */
+  --color-bg-gold-tint:    #1a150a;  /* gold-tinted dark bg (4+ uses) */
+  --color-bg-success-tint: #0a180e;  /* success-tinted dark bg (4+ uses) */
+  --color-bg-error-tint:   #180a0a;  /* error-tinted dark bg (4+ uses) */
+
+  /* ── Misc ── */
+  --color-scrollbar-thumb:       #2a2a2a;
+  --color-scrollbar-thumb-hover: #3a3a3a;
+  --color-selection-bg:          #c9a96e33;
 }
 
 html {
@@ -19,26 +62,26 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background: #0a0a0a;
-  color: #f0ede8;
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
 }
 
 .meeting-card-wrapper:hover {
-  border-color: #333;
+  border-color: var(--color-text-ghost);
 }
 
 .meeting-card-wrapper {
   border: 1px solid;
-  border-color: #1f1f1f;
+  border-color: var(--color-border-subtle);
   transition: border-color 0.15s ease;
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar        { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track  { background: transparent; }
-::-webkit-scrollbar-thumb  { background: #2a2a2a; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
+::-webkit-scrollbar-thumb  { background: var(--color-scrollbar-thumb); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-scrollbar-thumb-hover); }
 
 /* Selection */
-::selection { background: #c9a96e33; color: #f0ede8; }
+::selection { background: var(--color-selection-bg); color: var(--color-text-primary); }
 

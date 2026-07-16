@@ -8,15 +8,15 @@ import { DeleteMeetingButton } from '@/components/DeleteMeetingButton'
 function SentimentBar({ score }: { score: number }) {
   // score -1 to 1
   const pct = Math.round(((score + 1) / 2) * 100)
-  const color = score > 0.2 ? '#6ec98a' : score < -0.2 ? '#c96e6e' : '#888'
+  const color = score > 0.2 ? 'var(--color-success)' : score < -0.2 ? 'var(--color-error)' : '#888'
   return (
     <div style={{ marginTop: '0.5rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#555', marginBottom: '0.3rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--color-text-dim)', marginBottom: '0.3rem' }}>
         <span>Negative</span>
         <span style={{ color }}>{score > 0 ? '+' : ''}{score.toFixed(2)}</span>
         <span>Positive</span>
       </div>
-      <div style={{ background: '#1a1a1a', borderRadius: '4px', height: '6px', overflow: 'hidden' }}>
+      <div style={{ background: 'var(--color-bg-raised)', borderRadius: '4px', height: '6px', overflow: 'hidden' }}>
         <div style={{ width: `${pct}%`, height: '100%', background: color, borderRadius: '4px', transition: 'width 0.5s' }} />
       </div>
     </div>
@@ -56,15 +56,15 @@ export default async function MeetingPage({ params }: { params: { id: string } }
       {/* Header */}
       <div style={{ marginBottom: '2.5rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-          <a href="/dashboard" style={{ fontSize: '0.8rem', color: '#444', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+          <a href="/dashboard" style={{ fontSize: '0.8rem', color: 'var(--color-text-faint)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
             ← Back
           </a>
           <DeleteMeetingButton meetingId={meeting.id} />
         </div>
-        <h1 style={{ fontFamily: '"DM Serif Display", serif', fontSize: '2rem', fontWeight: 400, color: '#f0ede8', margin: '0 0 0.5rem', letterSpacing: '-0.02em' }}>
+        <h1 style={{ fontFamily: '"DM Serif Display", serif', fontSize: '2rem', fontWeight: 400, color: 'var(--color-text-primary)', margin: '0 0 0.5rem', letterSpacing: '-0.02em' }}>
           {meeting.title}
         </h1>
-        <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.8rem', color: '#444', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.8rem', color: 'var(--color-text-faint)', flexWrap: 'wrap' }}>
           <span>{new Date(meeting.created_at).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
           {meeting.duration_secs && <span>{Math.round(meeting.duration_secs / 60)} minutes</span>}
           {meeting.participants?.length && <span>{meeting.participants.join(', ')}</span>}
@@ -72,7 +72,7 @@ export default async function MeetingPage({ params }: { params: { id: string } }
       </div>
 
       {meeting.status !== 'done' && (
-        <div style={{ background: '#1a150a', border: '1px solid #c9a96e33', borderRadius: '10px', padding: '1.5rem', marginBottom: '2rem', color: '#c9a96e', fontSize: '0.9rem' }}>
+        <div style={{ background: 'var(--color-bg-gold-tint)', border: '1px solid #c9a96e33', borderRadius: '10px', padding: '1.5rem', marginBottom: '2rem', color: 'var(--color-gold)', fontSize: '0.9rem' }}>
           {meeting.status === 'error'
             ? `⚠ Processing failed: ${meeting.error_message}`
             : `⏳ ${meeting.status === 'transcribing' ? 'Transcribing audio…' : meeting.status === 'analyzing' ? 'Analyzing content with AI…' : 'Queued for processing…'}`}
@@ -84,23 +84,23 @@ export default async function MeetingPage({ params }: { params: { id: string } }
           {/* Main summary */}
           <div>
             {/* TL;DR */}
-            <div style={{ background: '#111', border: '1px solid #1f1f1f', borderRadius: '10px', padding: '1.5rem', marginBottom: '1rem' }}>
-              <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#555', marginBottom: '0.75rem' }}>TL;DR</div>
-              <p style={{ color: '#f0ede8', fontSize: '1rem', lineHeight: 1.7, margin: 0, fontStyle: 'italic' }}>
+            <div style={{ background: 'var(--color-bg-surface)', border: '1px solid var(--color-border-subtle)', borderRadius: '10px', padding: '1.5rem', marginBottom: '1rem' }}>
+              <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-text-dim)', marginBottom: '0.75rem' }}>TL;DR</div>
+              <p style={{ color: 'var(--color-text-primary)', fontSize: '1rem', lineHeight: 1.7, margin: 0, fontStyle: 'italic' }}>
                 {summary.tldr}
               </p>
             </div>
 
             {/* Full summary */}
-            <div style={{ background: '#111', border: '1px solid #1f1f1f', borderRadius: '10px', padding: '1.5rem', marginBottom: '1rem' }}>
-              <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#555', marginBottom: '0.75rem' }}>Summary</div>
+            <div style={{ background: 'var(--color-bg-surface)', border: '1px solid var(--color-border-subtle)', borderRadius: '10px', padding: '1.5rem', marginBottom: '1rem' }}>
+              <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-text-dim)', marginBottom: '0.75rem' }}>Summary</div>
               <p style={{ color: '#aaa', fontSize: '0.9rem', lineHeight: 1.8, margin: 0 }}>{summary.body}</p>
             </div>
 
             {/* Key decisions */}
             {summary.key_decisions?.length > 0 && (
-              <div style={{ background: '#111', border: '1px solid #1f1f1f', borderRadius: '10px', padding: '1.5rem' }}>
-                <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#555', marginBottom: '0.75rem' }}>Key decisions</div>
+              <div style={{ background: 'var(--color-bg-surface)', border: '1px solid var(--color-border-subtle)', borderRadius: '10px', padding: '1.5rem' }}>
+                <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-text-dim)', marginBottom: '0.75rem' }}>Key decisions</div>
                 <ul style={{ margin: 0, padding: '0 0 0 1rem' }}>
                   {summary.key_decisions.map((d: string, i: number) => (
                     <li key={i} style={{ color: '#aaa', fontSize: '0.9rem', lineHeight: 1.7 }}>{d}</li>
@@ -113,12 +113,12 @@ export default async function MeetingPage({ params }: { params: { id: string } }
           {/* Sidebar */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             {/* Sentiment */}
-            <div style={{ background: '#111', border: '1px solid #1f1f1f', borderRadius: '10px', padding: '1.25rem' }}>
-              <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#555', marginBottom: '0.75rem' }}>Meeting sentiment</div>
+            <div style={{ background: 'var(--color-bg-surface)', border: '1px solid var(--color-border-subtle)', borderRadius: '10px', padding: '1.25rem' }}>
+              <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-text-dim)', marginBottom: '0.75rem' }}>Meeting sentiment</div>
               <SentimentBar score={summary.sentiment_score ?? 0} />
               {summary.speaker_sentiment && Object.entries(summary.speaker_sentiment as Record<string, any>).map(([speaker, s]) => (
                 <div key={speaker} style={{ marginTop: '1rem' }}>
-                  <div style={{ fontSize: '0.75rem', color: '#555', marginBottom: '0.25rem' }}>{speaker}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--color-text-dim)', marginBottom: '0.25rem' }}>{speaker}</div>
                   <SentimentBar score={s.score} />
                 </div>
               ))}
@@ -126,11 +126,11 @@ export default async function MeetingPage({ params }: { params: { id: string } }
 
             {/* Topics */}
             {summary.topics?.length > 0 && (
-              <div style={{ background: '#111', border: '1px solid #1f1f1f', borderRadius: '10px', padding: '1.25rem' }}>
-                <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#555', marginBottom: '0.75rem' }}>Topics</div>
+              <div style={{ background: 'var(--color-bg-surface)', border: '1px solid var(--color-border-subtle)', borderRadius: '10px', padding: '1.25rem' }}>
+                <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-text-dim)', marginBottom: '0.75rem' }}>Topics</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                   {summary.topics.map((t: string, i: number) => (
-                    <span key={i} style={{ background: '#1a1a1a', border: '1px solid #2a2a2a', color: '#888', fontSize: '0.75rem', padding: '0.2rem 0.6rem', borderRadius: '4px' }}>
+                    <span key={i} style={{ background: 'var(--color-bg-raised)', border: '1px solid var(--color-border-dim)', color: 'var(--color-text-secondary)', fontSize: '0.75rem', padding: '0.2rem 0.6rem', borderRadius: '4px' }}>
                       {t}
                     </span>
                   ))}
@@ -140,14 +140,14 @@ export default async function MeetingPage({ params }: { params: { id: string } }
 
             {/* Action items progress */}
             {totalActions > 0 && (
-              <div style={{ background: '#111', border: '1px solid #1f1f1f', borderRadius: '10px', padding: '1.25rem' }}>
-                <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#555', marginBottom: '0.5rem' }}>Action items</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#f0ede8', letterSpacing: '-0.02em' }}>
+              <div style={{ background: 'var(--color-bg-surface)', border: '1px solid var(--color-border-subtle)', borderRadius: '10px', padding: '1.25rem' }}>
+                <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-text-dim)', marginBottom: '0.5rem' }}>Action items</div>
+                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--color-text-primary)', letterSpacing: '-0.02em' }}>
                   {completedActions} / {totalActions}
                 </div>
-                <div style={{ fontSize: '0.75rem', color: '#444', marginBottom: '0.5rem' }}>completed</div>
-                <div style={{ background: '#1a1a1a', borderRadius: '4px', height: '4px' }}>
-                  <div style={{ width: `${totalActions ? (completedActions / totalActions) * 100 : 0}%`, height: '100%', background: '#6ec98a', borderRadius: '4px' }} />
+                <div style={{ fontSize: '0.75rem', color: 'var(--color-text-faint)', marginBottom: '0.5rem' }}>completed</div>
+                <div style={{ background: 'var(--color-bg-raised)', borderRadius: '4px', height: '4px' }}>
+                  <div style={{ width: `${totalActions ? (completedActions / totalActions) * 100 : 0}%`, height: '100%', background: 'var(--color-success)', borderRadius: '4px' }} />
                 </div>
               </div>
             )}
@@ -160,20 +160,20 @@ export default async function MeetingPage({ params }: { params: { id: string } }
 
       {/* Transcript */}
       {transcript && (
-        <div style={{ background: '#111', border: '1px solid #1f1f1f', borderRadius: '10px', padding: '1.5rem' }}>
-          <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#555', marginBottom: '1rem' }}>Transcript</div>
+        <div style={{ background: 'var(--color-bg-surface)', border: '1px solid var(--color-border-subtle)', borderRadius: '10px', padding: '1.5rem' }}>
+          <div style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-text-dim)', marginBottom: '1rem' }}>Transcript</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxHeight: '500px', overflowY: 'auto' }}>
             {(transcript.segments ?? []).map((seg: any, i: number) => (
               <div key={i} style={{ display: 'grid', gridTemplateColumns: '80px 1fr', gap: '1rem', alignItems: 'start' }}>
                 <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '0.75rem', color: '#c9a96e', fontWeight: 600 }}>{seg.speaker}</div>
-                  <div style={{ fontSize: '0.65rem', color: '#333' }}>{Math.floor(seg.start / 60)}:{String(Math.floor(seg.start % 60)).padStart(2, '0')}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--color-gold)', fontWeight: 600 }}>{seg.speaker}</div>
+                  <div style={{ fontSize: '0.65rem', color: 'var(--color-text-ghost)' }}>{Math.floor(seg.start / 60)}:{String(Math.floor(seg.start % 60)).padStart(2, '0')}</div>
                 </div>
-                <div style={{ fontSize: '0.875rem', color: '#888', lineHeight: 1.7 }}>{seg.text}</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', lineHeight: 1.7 }}>{seg.text}</div>
               </div>
             ))}
             {!transcript.segments?.length && (
-              <p style={{ color: '#555', fontSize: '0.875rem', lineHeight: 1.8 }}>{transcript.full_text}</p>
+              <p style={{ color: 'var(--color-text-dim)', fontSize: '0.875rem', lineHeight: 1.8 }}>{transcript.full_text}</p>
             )}
           </div>
         </div>
