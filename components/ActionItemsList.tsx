@@ -39,6 +39,7 @@ export function ActionItemsList({ items: initialItems, meetingId, status }: Acti
     priority: 'high' | 'medium' | 'low'
   }>({ text: '', owner: '', due_date: '', priority: 'medium' })
   const [isSavingEdit, setIsSavingEdit] = useState(false)
+  const [editError, setEditError] = useState<string | null>(null)
 
   // Inline adding state
   const [isAdding, setIsAdding] = useState(false)
@@ -49,6 +50,7 @@ export function ActionItemsList({ items: initialItems, meetingId, status }: Acti
     priority: 'high' | 'medium' | 'low'
   }>({ text: '', owner: '', due_date: '', priority: 'medium' })
   const [isSavingAdd, setIsSavingAdd] = useState(false)
+  const [addError, setAddError] = useState<string | null>(null)
 
   async function toggleDone(item: ActionItem) {
     if (pending.has(item.id)) return
@@ -98,6 +100,7 @@ export function ActionItemsList({ items: initialItems, meetingId, status }: Acti
 
   function startEdit(action: ActionItem) {
     setEditingId(action.id)
+    setEditError(null)
     setEditForm({
       text: action.text,
       owner: action.owner ?? '',
@@ -108,6 +111,7 @@ export function ActionItemsList({ items: initialItems, meetingId, status }: Acti
 
   function cancelEdit() {
     setEditingId(null)
+    setEditError(null)
     setEditForm({ text: '', owner: '', due_date: '', priority: 'medium' })
   }
 
@@ -115,6 +119,7 @@ export function ActionItemsList({ items: initialItems, meetingId, status }: Acti
     if (!editForm.text.trim() || isSavingEdit) return
 
     setIsSavingEdit(true)
+    setEditError(null)
     const updatedFields = {
       text: editForm.text.trim(),
       owner: editForm.owner.trim() || null,
@@ -125,7 +130,6 @@ export function ActionItemsList({ items: initialItems, meetingId, status }: Acti
     const previousItem = { ...action }
     // Optimistic update
     setItems(prev => prev.map(i => i.id === action.id ? { ...i, ...updatedFields } : i))
-    setEditingId(null)
 
     try {
       const res = await fetch(`/api/action-items/${action.id}`, {
@@ -135,17 +139,23 @@ export function ActionItemsList({ items: initialItems, meetingId, status }: Acti
       })
 
       if (!res.ok) {
-        // Revert on failure
+        // Revert on failure & keep edit form open with error message
         setItems(prev => prev.map(i => i.id === action.id ? previousItem : i))
+        setEditError('Failed to save changes. Please try again.')
+        setEditingId(action.id)
       } else {
         const json = await res.json()
         if (json.data) {
           setItems(prev => prev.map(i => i.id === action.id ? json.data : i))
         }
+        setEditingId(null)
+        setEditError(null)
       }
     } catch {
-      // Revert on network error
+      // Revert on network error & keep edit form open with error message
       setItems(prev => prev.map(i => i.id === action.id ? previousItem : i))
+      setEditError('Failed to save changes. Please try again.')
+      setEditingId(action.id)
     } finally {
       setIsSavingEdit(false)
     }
@@ -153,11 +163,13 @@ export function ActionItemsList({ items: initialItems, meetingId, status }: Acti
 
   function startAdd() {
     setIsAdding(true)
+    setAddError(null)
     setAddForm({ text: '', owner: '', due_date: '', priority: 'medium' })
   }
 
   function cancelAdd() {
     setIsAdding(false)
+    setAddError(null)
     setAddForm({ text: '', owner: '', due_date: '', priority: 'medium' })
   }
 
@@ -165,6 +177,7 @@ export function ActionItemsList({ items: initialItems, meetingId, status }: Acti
     if (!addForm.text.trim() || isSavingAdd) return
 
     setIsSavingAdd(true)
+    setAddError(null)
     const targetMeetingId = meetingId || items[0]?.meeting_id
 
     const payload = {
@@ -187,11 +200,16 @@ export function ActionItemsList({ items: initialItems, meetingId, status }: Acti
         if (json.data) {
           setItems(prev => [...prev, json.data])
           setIsAdding(false)
+          setAddError(null)
           setAddForm({ text: '', owner: '', due_date: '', priority: 'medium' })
+        } else {
+          setAddError('Failed to create action item. Please try again.')
         }
+      } else {
+        setAddError('Failed to create action item. Please try again.')
       }
     } catch {
-      // API failure handled gracefully
+      setAddError('Failed to create action item. Please try again.')
     } finally {
       setIsSavingAdd(false)
     }
@@ -396,6 +414,12 @@ export function ActionItemsList({ items: initialItems, meetingId, status }: Acti
               </button>
             </div>
           </div>
+
+          {addError && (
+            <div style={{ fontSize: '0.75rem', color: 'var(--color-error)', marginTop: '0.2rem' }}>
+              {addError}
+            </div>
+          )}
         </div>
       )}
 
@@ -539,6 +563,12 @@ export function ActionItemsList({ items: initialItems, meetingId, status }: Acti
                     </button>
                   </div>
                 </div>
+
+                {editError && (
+                  <div style={{ fontSize: '0.75rem', color: 'var(--color-error)', marginTop: '0.2rem' }}>
+                    {editError}
+                  </div>
+                )}
               </div>
             )
           }
