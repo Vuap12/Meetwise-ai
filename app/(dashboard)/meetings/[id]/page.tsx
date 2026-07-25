@@ -156,7 +156,7 @@ export default async function MeetingPage({ params }: { params: { id: string } }
       )}
 
       {/* Action items — interactive client component */}
-      <ActionItemsList items={actions} />
+      <ActionItemsList items={actions} meetingId={meeting.id} status={meeting.status} />
 
       {/* Transcript */}
       {transcript && (
